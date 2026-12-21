@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moliyaviy savodxonlik va jamg‘arma bo‘yicha so‘rovnoma</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px 12px 48px; }
+    .container { width: 100%; max-width: 780px; }
+    .card { background: var(--card); border-radius: var(--radius); padding: 24px; box-shadow: 0 4px 18px rgba(15,23,42,0.06); margin-bottom: 16px; border: 1px solid #e2e8f0; }
+    h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    h2 { font-size: 1.25rem; margin-bottom: 12px; }
+    p.subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.5; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    button, .btn {
+      cursor: pointer; border: none; border-radius: 10px; padding: 12px 20px; font-size: 0.95rem; font-weight: 600;
+      transition: all 0.15s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 8px 14px; font-size: 0.85rem; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 0.85rem; }
+    .btn-block { width: 100%; }
+    .hidden { display: none !important; }
+    .landing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+    @media (max-width: 560px) { .landing-grid { grid-template-columns: 1fr; } }
+    .role-btn {
+      padding: 26px 18px; border-radius: 12px; border: 2px solid #e2e8f0; background: #f8fafc;
+      display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; cursor: pointer;
+    }
+    .role-btn:hover { border-color: var(--primary); background: #eff6ff; }
+    .role-icon { font-size: 2rem; }
+    .role-title { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .role-desc { font-size: 0.85rem; color: var(--muted); }
+    .q-block { padding: 16px 0; border-bottom: 1px solid #e2e8f0; }
+    .q-block:last-child { border-bottom: none; }
+    .q-title { font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
+    .q-hint { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+    input[type="text"], input[type="number"], input[type="password"], textarea, select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; outline: none; background: #fff;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    .option-label {
+      display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid #e2e8f0;
+      border-radius: 8px; margin-bottom: 6px; cursor: pointer; transition: background 0.12s;
+    }
+    .option-label:hover { background: #f8fafc; }
+    .option-label input { width: 18px; height: 18px; accent-color: var(--primary); }
+    .likert-wrap { overflow-x: auto; margin-top: 8px; }
+    table.likert { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 0.9rem; }
+    table.likert th, table.likert td { border: 1px solid #e2e8f0; padding: 8px 6px; text-align: center; }
+    table.likert th:first-child, table.likert td:first-child { text-align: left; padding-left: 10px; width: 58%; }
+    table.likert th { background: #f8fafc; font-weight: 600; }
+    .error-msg { color: var(--danger); font-size: 0.9rem; margin-top: 8px; font-weight: 500; }
+    .success-box { text-align: center; padding: 28px 16px; }
+    .success-icon { font-size: 3.5rem; margin-bottom: 12px; }
+    .share-bar { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; flex-wrap: wrap; }
+    .tab-btn { background: #f1f5f9; color: var(--text); padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .response-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #f8fafc; }
+    .response-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .ans-grid { display: grid; grid-template-columns: 1fr; gap: 4px; font-size: 0.88rem; }
+    .ans-row { background: #fff; padding: 6px 10px; border-radius: 6px; border: 1px solid #e2e8f0; }
+    .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-size: 0.9rem; z-index: 9999; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .sub-group { margin-left: 16px; margin-top: 8px; padding-left: 12px; border-left: 3px solid #cbd5e1; }
+    .edit-q-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #f8fafc; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.5); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+    .modal { background: #fff; border-radius: 14px; padding: 24px; width: 100%; max-width: 380px; }
+    .note-box { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. LANDING PAGE -->
+    <div id="view-landing" class="card">
+      <h1>Moliyaviy savodxonlik va jamg‘arma bo‘yicha so‘rovnoma</h1>
+      <p class="subtitle">Iltimos, davom etish uchun bo‘limni tanlang. So‘rovnoma har bir ishtirokchidan bir marotaba olinadi.</p>
+      <div class="landing-grid">
+        <div class="role-btn" onclick="startParticipant()">
+          <div class="role-icon">📝</div>
+          <div class="role-title">Ishtirokchi</div>
+          <div class="role-desc">So‘rovnomada qatnashish</div>
+        </div>
+        <div class="role-btn" onclick="openEditorLogin()">
+          <div class="role-icon">🔐</div>
+          <div class="role-title">Editor</div>
+          <div class="role-desc">Natijalarni ko‘rish va savollarni tahrirlash</div>
+        </div>
+      </div>
+      <div class="share-bar">
+        <button class="btn btn-secondary btn-sm" onclick="copyLink()">🔗 Havolani nusxalash</button>
+        <button class="btn btn-primary btn-sm" onclick="shareTelegram()">✈️ Telegramda ulashish</button>
+      </div>
+    </div>
+
+    <!-- 2. PARTICIPANT SURVEY -->
+    <div id="view-survey" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+        <h2>So‘rovnoma</h2>
+        <button class="btn btn-secondary btn-sm" onclick="showView('landing')">⬅️ Orqaga</button>
+      </div>
+      <p class="subtitle">Barcha majburiy savollarga javob bering.</p>
+      <form id="survey-form" onsubmit="submitSurvey(event)"></form>
+      <div id="survey-error" class="error-msg hidden"></div>
+      <div class="btn-row" style="margin-top:20px;">
+        <button type="submit" form="survey-form" class="btn btn-primary btn-block">✅ Yuborish</button>
+      </div>
+    </div>
+
+    <!-- 3. SUCCESS PAGE -->
+    <div id="view-success" class="card hidden">
+      <div class="success-box">
+        <div class="success-icon">🎉</div>
+        <h2>Muvaffaqiyatli bajarildi!</h2>
+        <p class="subtitle">Javoblaringiz saqlandi. Ishtirokingiz uchun rahmat!</p>
+        <button class="btn btn-primary" onclick="showView('landing')">Chiqish</button>
+      </div>
+    </div>
+
+    <!-- 4. ALREADY PARTICIPATED -->
+    <div id="view-already" class="card hidden">
+      <div class="success-box">
+        <div class="success-icon">ℹ️</div>
+        <h2>Siz allaqachon ishtirok etgansiz</h2>
+        <p class="subtitle">Ushbu so‘rovnoma har bir ishtirokchidan faqat bir marotaba olinadi.</p>
+        <button class="btn btn-secondary" onclick="showView('landing')">Bosh sahifaga qaytish</button>
+      </div>
+    </div>
+
+    <!-- 5. EDITOR PANEL -->
+    <div id="view-editor" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+        <h2>Editor bo‘limi <span id="resp-count" class="badge">0 ta natija</span></h2>
+        <button class="btn btn-secondary btn-sm" onclick="showView('landing')">Chiqish</button>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-results" onclick="switchEditorTab('results')">📊 Natijalar</button>
+        <button class="tab-btn" id="tab-questions" onclick="switchEditorTab('questions')">✏️ Savollarni tahrirlash</button>
+        <button class="tab-btn" id="tab-share" onclick="switchEditorTab('share')">📤 Ulashish</button>
+      </div>
+      <div id="editor-results">
+        <div class="btn-row" style="margin-bottom:14px;">
+          <button class="btn btn-success btn-sm" onclick="exportCSV()">⬇️ CSV (Excel) yuklab olish</button>
+          <button class="btn btn-secondary btn-sm" onclick="resetMyParticipation()">🔄 Mening qurilmamda qayta ishtirok etishga ruxsat</button>
+        </div>
+        <div id="responses-list"></div>
+      </div>
+      <div id="editor-questions" class="hidden">
+        <div class="note-box">
+          Bu yerda savollar matnini, variantlarini o‘zgartirishingiz yoki yangi savol qo‘shishingiz mumkin. O‘zgarishlar brauzerda saqlanadi.
+        </div>
+        <div id="questions-editor-list"></div>
+        <div class="edit-q-card" style="background:#eff6ff; border-color:#bfdbfe;">
+          <h3 style="font-size:1rem; margin-bottom:8px;">+ Yangi savol qo‘shish</h3>
+          <input type="text" id="new-q-title" placeholder="Savol matnini kiriting..." style="margin-bottom:8px;" />
+          <select id="new-q-type" style="margin-bottom:8px;" onchange="toggleNewQOpts()">
+            <option value="radio">Bitta javobli (radio)</option>
+            <option value="checkbox">Ko‘p javobli (checkbox)</option>
+            <option value="text">Matnli javob</option>
+            <option value="number">Sonli javob</option>
+          </select>
+          <textarea id="new-q-opts" rows="3" placeholder="Har bir variantni yangi qatordan yozing..." style="margin-bottom:8px;"></textarea>
+          <button class="btn btn-primary btn-sm" onclick="addNewQuestion()">Qo‘shish</button>
+        </div>
+      </div>
+      <div id="editor-share" class="hidden">
+        <p class="subtitle">Ushbu havolani Telegram yoki boshqa ilovalar orqali ulashing:</p>
+        <input type="text" id="share-url-input" readonly style="margin-bottom:12px;" />
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="copyLink()">🔗 Havolani nusxalash</button>
+          <button class="btn btn-primary" onclick="shareTelegram()">✈️ Telegramda ulashish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSWORD MODAL -->
+  <div id="pw-modal" class="modal-bg hidden">
+    <div class="modal">
+      <h2 style="margin-bottom:8px;">Editor kirish</h2>
+      <p class="subtitle" style="margin-bottom:12px;">Iltimos, maxsus parolni kiriting:</p>
+      <input type="password" id="editor-pw" placeholder="Parol" onkeydown="if(event.key==='Enter') checkEditorPw()" />
+      <div id="pw-error" class="error-msg hidden">Parol noto‘g‘ri!</div>
+      <div class="btn-row" style="margin-top:14px; justify-content:flex-end;">
+        <button class="btn btn-secondary btn-sm" onclick="closePwModal()">Bekor qilish</button>
+        <button class="btn btn-primary btn-sm" onclick="checkEditorPw()">Kirish</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const EDITOR_PASSWORD = "shakhrizoda";
+    const STORAGE_KEY_QUESTIONS = "sorovnoma_questions_v1";
+    const STORAGE_KEY_RESPONSES = "sorovnoma_responses_v1";
+    const STORAGE_KEY_SUBMITTED = "sorovnoma_submitted_v1";
+
+    const DEFAULT_QUESTIONS = [
+      { id: "q1", num: "1", title: "Yoshingiz:", type: "number", required: true },
+      { id: "q2", num: "2", title: "Jinsingiz:", type: "radio", required: true, options: ["Erkak", "Ayol"] },
+      { id: "q3", num: "3", title: "Oilaviy holatingiz:", type: "radio", required: true, options: ["Oila qurmagan", "Oila qurgan", "Ajrashgan", "Beva"] },
+      { id: "q4", num: "4", title: "Oilangizda necha kishi yashaydi (o‘zingiz bilan birga)?", hint: "Oila — birga yashaydigan va bitta byudjetdan foydalanadigan kishilar.", type: "number", required: true },
+      { id: "q4_1", num: "4.1", title: "Shundan 18 yoshgacha bo‘lganlar:", type: "number", required: true, sub: true },
+      { id: "q4_2", num: "4.2", title: "Shundan daromad oladiganlar:", type: "number", required: true, sub: true },
+      { id: "q5", num: "5", title: "Yashash joyingiz:", type: "radio", required: true, options: ["Shahar", "Qishloq"] },
+      { id: "q6", num: "6", title: "Ma’lumotingiz:", type: "radio", required: true, options: ["O‘rta (maktab, litsey)", "O‘rta maxsus (kollej, texnikum)", "Oliy: bakalavr", "Oliy: magistr", "PhD yoki DSc"] },
+      { id: "q7", num: "7", title: "Asosiy daromad manbaingiz:", hint: "Aniq summa so‘ralmaydi, mos oraliqni belgilang.", type: "radio", required: true, options: ["Daromadim yo‘q (talaba, uy bekasi, ishsiz)", "Pensiya, nafaqa", "Mavsumiy ish yoki dehqonchilik", "Davlat tashkilotida ishlayman", "Xususiy sektorda ishlayman", "Tadbirkorlik yoki o‘zimga ishlayman"] },
+      { id: "q8", num: "8", title: "Shaxsiy oylik daromadingiz (soliqdan keyin):", type: "radio", required: true, options: ["1,4 mln so‘mgacha (daromadi yo‘qlar ham)", "1,4–4,2 mln so‘m", "4,2–7,3 mln so‘m", "7,3–12,3 mln so‘m", "12,3 mln so‘mdan ko‘p"] },
+      { id: "q9", num: "9", title: "Oilangizning umumiy oylik daromadi:", hint: "Barcha oila a’zolari daromadi: ish haqi, pensiya, nafaqa, pul o‘tkazmalari va boshqalar.", type: "radio", required: true, options: ["2,8 mln so‘mgacha", "2,8–8,4 mln so‘m", "8,4–14,6 mln so‘m", "14,6–24,6 mln so‘m", "24,6 mln so‘mdan ko‘p"] },
+      { id: "q10", num: "10", title: "Majburiy xarajatlardan keyin oilangizda oyiga qancha mablag‘ ortib qoladi?", hint: "Majburiy xarajatlar: oziq-ovqat, kommunal to‘lovlar, ta’lim, kredit to‘lovlari.", type: "radio", required: true, options: ["Daromad yetmaydi", "Hech narsa ortmaydi", "1 mln so‘mgacha", "1–3 mln so‘m", "3–5 mln so‘m", "5–10 mln so‘m", "10 mln so‘mdan ko‘p"] },
+      { id: "q11", num: "11", title: "Oylik daromad yetmay qolsa, oilangiz avvalo nima qiladi?", type: "radio", required: true, options: ["Xarajatlarni qisqartiradi", "Jamg‘armadan foydalanadi", "Qo‘shimcha ishlaydi yoki mol-mulk sotadi", "Qarindosh yoki tanishlardan qarz oladi", "Nasiya yoki kredit kartadan foydalanadi", "Bank yoki mikromoliya tashkilotidan kredit oladi"] },
+      { id: "q12", num: "12", title: "Jamg‘arishdan asosiy maqsadingiz:", type: "radio", required: true, options: ["Kutilmagan holatlar uchun zaxira", "To‘y, marosim, haj yoki umra", "Uy, avtomobil yoki boshqa yirik xarid", "Farzandlar ta’limi", "Keksalik (pensiya) uchun", "Biznes yoki mablag‘ni ko‘paytirish"] },
+      { id: "q13", num: "13", title: "Jamg‘armangizni qanday shaklda saqlaysiz? (bir nechta javob mumkin)", hint: "«Jamg‘armam yo‘q»ni belgilasangiz, 16-savolga o‘ting.", type: "checkbox", required: true, options: ["Jamg‘armam yo‘q", "Naqd so‘m", "Naqd dollar yoki boshqa valyuta", "Gap", "Oltin, ko‘chmas mulk, avtomobil, chorva yoki o‘z biznesi", "Bank kartasi yoki elektron hamyon", "Bank omonati (islomiy omonat ham)", "Aksiya, obligatsiya yoki investitsiya fondi"] },
+      { id: "q14", num: "14", title: "Jamg‘armangizni asosan nega aynan shu shaklda saqlaysiz?", type: "radio", required: true, options: ["Xavfsiz", "Istalgan vaqtda olish mumkin", "Daromadi yori", "Shariatga mos", "Tanish va oson", "Yaqinlar maslahat bergan", "Pulni sarflab yubormaslikka yordam beradi"] },
+      { id: "q15", num: "15", title: "Oilangiz daromadsiz qolsa, jamg‘armangiz qancha vaqtga yetadi?", type: "radio", required: true, options: ["1 haftaga ham yetmaydi", "1 oygacha", "1–3 oy", "3–6 oy", "6 oydan ko‘p"] },
+      { id: "q16", num: "16", title: "Bank omonati, aksiya yoki investitsiya fondidan foydalanmasligingizning asosiy sababi:", hint: "13-savolda bank omonati yoki aksiyani belgilagan bo‘lsangiz, 17-savolga o‘ting.", type: "radio", required: true, options: ["Ortiqcha mablag‘ yo‘q", "Bu haqda bilimim yetarli emas", "Rasmiylashtirish qiyin", "Moliya tashkilotlariga ishonmayman", "Mablag‘ni yo‘qotishdan qo‘rqaman", "Foiz diniy e’tiqodimga zid"] },
+      {
+        id: "q17", num: "17", title: "Quyidagi fikrlarga qanchalik qo‘shilasiz? (har qatorda bitta javob)",
+        hint: "1 — mutlaqo qo‘shilmayman; 2 — qo‘shilmayman; 3 — betaraf; 4 — qo‘shilaman; 5 — to‘liq qo‘shilaman",
+        type: "likert", required: true,
+        items: [
+          "17.1. Jamg‘arishni boshlashni ko‘pincha keyingi oyga qoldiraman.",
+          "17.2. Keyin ko‘proq pul olishni kutgandan ko‘ra, hozir bor pulimni ishlatganim yaxshi.",
+          "17.3. Ortiqcha pul bo‘lsa, uni yig‘masdan tez sarflab yuboraman.",
+          "17.4. Pulimni yillar davomida qanday saqlagan bo‘lsam, shunday saqlayveraman.",
+          "17.5. Yaxshiroq taklif bo‘lsa ham, bankimni yoki jamg‘arish usulimni o‘zgartirmayman.",
+          "17.6. 1 mln so‘m yo‘qotish alami 1 mln so‘m topish quvonchidan kuchliroq.",
+          "17.7. Daromadi yuqori bo‘lsa ham, pul yo‘qotish xavfi bor joyga pul qo‘ymayman.",
+          "17.8. Sotib olganim (valyuta, oltin, aksiya) arzonlashsa, zarar bilan sotmay, narx tiklanishini kutaman.",
+          "17.9. Pul masalalarida qarindosh va do‘stlarimning maslahatiga tayanaman.",
+          "17.10. Atrofimdagilar biror narsaga (oltin, valyuta, aksiya) pul qo‘ysa, men ham shunday qilaman.",
+          "17.11. Telegram va ijtimoiy tarmoqlardagi investitsiya xabarlari qarorlarimga ta’sir qiladi.",
+          "17.12. Foiz olish yoki to‘lash diniy e’tiqodimga zid."
+        ]
+      },
+      { id: "q18", num: "18", title: "Kelgusi 12 oyda pulingizning bir qismini bank omonati, aksiya yoki investitsiya fondiga qo‘ymoqchimisiz?", type: "radio", required: true, options: ["Yo‘q, aniq qo‘ymayman", "Ehtimol, yo‘q", "Hali qaror qilmaganman", "Ehtimol, ha", "Ha, aniq qo‘yaman"] }
+    ];
+    // Fix minor typo in q14 option 3
+    DEFAULT_QUESTIONS.find(q => q.id === "q14").options[2] = "Daromadi yuqori";
+
+    function getQuestions() {
+      const raw = localStorage.getItem(STORAGE_KEY_QUESTIONS);
+      if (raw) { try { return JSON.parse(raw); } catch(e){} }
+      return JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+    }
+    function saveQuestions(qs) { localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(qs)); }
+    function getResponses() {
+      const raw = localStorage.getItem(STORAGE_KEY_RESPONSES);
+      if (raw) { try { return JSON.parse(raw); } catch(e){} }
+      return [];
+    }
+    function saveResponses(rs) { localStorage.setItem(STORAGE_KEY_RESPONSES, JSON.stringify(rs)); }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+
+    function showView(name) {
+      ["landing", "survey", "success", "already", "editor"].forEach(v => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startParticipant() {
+      if (localStorage.getItem(STORAGE_KEY_SUBMITTED) === "true") {
+        showView("already");
+        return;
+      }
+      renderSurvey();
+      showView("survey");
+    }
+
+    function renderSurvey() {
+      const form = document.getElementById("survey-form");
+      const qs = getQuestions();
+      form.innerHTML = "";
+      qs.forEach(q => {
+        const div = document.createElement("div");
+        div.className = "q-block" + (q.sub ? " sub-group" : "");
+        div.id = "block-" + q.id;
+        let html = `<div class="q-title">${q.num}. ${q.title} ${q.required ? '<span style="color:#dc2626">*</span>' : ''}</div>`;
+        if (q.hint) html += `<div class="q-hint">${q.hint}</div>`;
+        if (q.type === "number" || q.type === "text") {
+          html += `<input type="${q.type}" name="${q.id}" ${q.type === "number" ? 'min="0"' : ''} placeholder="Javobingiz..." />`;
+        } else if (q.type === "radio") {
+          (q.options || []).forEach(opt => {
+            html += `<label class="option-label"><input type="radio" name="${q.id}" value="${escapeHtml(opt)}" /> <span>${escapeHtml(opt)}</span></label>`;
+          });
+        } else if (q.type === "checkbox") {
+          (q.options || []).forEach(opt => {
+            html += `<label class="option-label"><input type="checkbox" name="${q.id}" value="${escapeHtml(opt)}" onchange="applySkipLogic()" /> <span>${escapeHtml(opt)}</span></label>`;
+          });
+        } else if (q.type === "likert") {
+          html += `<div class="likert-wrap"><table class="likert"><thead><tr><th>Fikr</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>`;
+          (q.items || []).forEach((item, idx) => {
+            html += `<tr><td>${escapeHtml(item)}</td>`;
+            for (let s = 1; s <= 5; s++) {
+              html += `<td><input type="radio" name="${q.id}_${idx}" value="${s}" /></td>`;
+            }
+            html += `</tr>`;
+          });
+          html += `</tbody></table></div>`;
+        }
+        div.innerHTML = html;
+        form.appendChild(div);
+      });
+      document.getElementById("survey-error").classList.add("hidden");
+      applySkipLogic();
+    }
+
+    function applySkipLogic() {
+      const checked13 = Array.from(document.querySelectorAll('input[name="q13"]:checked')).map(el => el.value);
+      const noSavings = checked13.includes("Jamg‘armam yo‘q");
+      if (noSavings) {
+        document.querySelectorAll('input[name="q13"]').forEach(el => {
+          if (el.value !== "Jamg‘armam yo‘q") el.checked = false;
+        });
+      }
+      const b14 = document.getElementById("block-q14");
+      const b15 = document.getElementById("block-q15");
+      if (b14) b14.classList.toggle("hidden", noSavings);
+      if (b15) b15.classList.toggle("hidden", noSavings);
+
+      const hasBankOrStock = checked13.some(v => v.includes("Bank omonati") || v.includes("Aksiya"));
+      const b16 = document.getElementById("block-q16");
+      if (b16) b16.classList.toggle("hidden", hasBankOrStock);
+    }
+
+    function submitSurvey(e) {
+      e.preventDefault();
+      const errEl = document.getElementById("survey-error");
+      errEl.classList.add("hidden");
+      const qs = getQuestions();
+      const answers = {};
+      for (const q of qs) {
+        const block = document.getElementById("block-" + q.id);
+        if (block && block.classList.contains("hidden")) {
+          answers[q.id] = "O‘tkazib yuborildi";
+          continue;
+        }
+        if (q.type === "number" || q.type === "text") {
+          const val = (document.querySelector(`input[name="${q.id}"]`)?.value || "").trim();
+          if (q.required && !val) {
+            return showSurveyError(`${q.num}-savolga javob bering.`);
+          }
+          answers[q.id] = val;
+        } else if (q.type === "radio") {
+          const el = document.querySelector(`input[name="${q.id}"]:checked`);
+          if (q.required && !el) {
+            return showSurveyError(`${q.num}-savoldan javob tanlang.`);
+          }
+          answers[q.id] = el ? el.value : "";
+        } else if (q.type === "checkbox") {
+          const vals = Array.from(document.querySelectorAll(`input[name="${q.id}"]:checked`)).map(el => el.value);
+          if (q.required && vals.length === 0) {
+            return showSurveyError(`${q.num}-savoldan kamida bitta javob tanlang.`);
+          }
+          answers[q.id] = vals.join(", ");
+        } else if (q.type === "likert") {
+          const sub = {};
+          for (let i = 0; i < (q.items || []).length; i++) {
+            const el = document.querySelector(`input[name="${q.id}_${i}"]:checked`);
+            if (q.required && !el) {
+              return showSurveyError(`${q.num}-savolning ${i + 1}-qatorini belgilang.`);
+            }
+            sub[q.items[i]] = el ? el.value : "";
+          }
+          answers[q.id] = sub;
+        }
+      }
+      const list = getResponses();
+      list.unshift({ id: Date.now(), date: new Date().toLocaleString("uz-UZ"), answers });
+      saveResponses(list);
+      localStorage.setItem(STORAGE_KEY_SUBMITTED, "true");
+      showView("success");
+    }
+
+    function showSurveyError(msg) {
+      const errEl = document.getElementById("survey-error");
+      errEl.textContent = "⚠️ " + msg;
+      errEl.classList.remove("hidden");
+      errEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function openEditorLogin() {
+      document.getElementById("editor-pw").value = "";
+      document.getElementById("pw-error").classList.add("hidden");
+      document.getElementById("pw-modal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("editor-pw").focus(), 100);
+    }
+    function closePwModal() { document.getElementById("pw-modal").classList.add("hidden"); }
+    function checkEditorPw() {
+      const pw = document.getElementById("editor-pw").value.trim();
+      if (pw === EDITOR_PASSWORD) {
+        closePwModal();
+        renderEditorResults();
+        renderEditorQuestions();
+        document.getElementById("share-url-input").value = window.location.href;
+        showView("editor");
+      } else {
+        document.getElementById("pw-error").classList.remove("hidden");
+      }
+    }
+
+    function switchEditorTab(tab) {
+      ["results", "questions", "share"].forEach(t => {
+        document.getElementById("editor-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("tab-" + t).classList.toggle("active", t === tab);
+      });
+    }
+
+    function renderEditorResults() {
+      const list = getResponses();
+      const qs = getQuestions();
+      document.getElementById("resp-count").textContent = `${list.length} ta natija`;
+      const container = document.getElementById("responses-list");
+      if (list.length === 0) {
+        container.innerHTML = `<p class="subtitle">Hozircha natijalar yo‘q.</p>`;
+        return;
+      }
+      container.innerHTML = list.map((r, idx) => {
+        const rows = qs.map(q => {
+          const val = r.answers[q.id];
+          let display = "";
+          if (val && typeof val === "object") {
+            display = Object.entries(val).map(([k, v]) => `<div>• ${escapeHtml(k)}: <b>${escapeHtml(v)}</b></div>`).join("");
+          } else {
+            display = escapeHtml(String(val ?? ""));
+          }
+          return `<div class="ans-row"><b>${q.num}. ${escapeHtml(q.title)}</b><br/>${display}</div>`;
+        }).join("");
+        return `
+          <div class="response-item">
+            <div class="response-head">
+              <div><b>#${list.length - idx}</b> — <span style="color:#64748b;font-size:0.85rem;">${r.date}</span></div>
+              <button class="btn btn-danger" onclick="deleteResponse(${r.id})">🗑 O‘chirish</button>
+            </div>
+            <div class="ans-grid">${rows}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function deleteResponse(id) {
+      if (!confirm("Ushbu ishtirokchi natijasini o‘chirishni xohlaysizmi?")) return;
+      saveResponses(getResponses().filter(r => r.id !== id));
+      renderEditorResults();
+      showToast("Natija o‘chirildi");
+    }
+
+    function resetMyParticipation() {
+      localStorage.removeItem(STORAGE_KEY_SUBMITTED);
+      showToast("Bu qurilmadan qayta ishtirok etish mumkin");
+    }
+
+    function renderEditorQuestions() {
+      const qs = getQuestions();
+      const wrap = document.getElementById("questions-editor-list");
+      wrap.innerHTML = qs.map((q, idx) => `
+        <div class="edit-q-card">
+          <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; align-items:center;">
+            <b>${q.num}-savol (${q.type})</b>
+            <button class="btn btn-danger btn-sm" onclick="deleteQuestion(${idx})">O‘chirish</button>
+          </div>
+          <input type="text" value="${escapeHtml(q.title)}" onchange="updateQTitle(${idx}, this.value)" style="margin-bottom:6px;" />
+          ${(q.type === "radio" || q.type === "checkbox") ? `
+            <textarea rows="3" onchange="updateQOpts(${idx}, this.value)">${(q.options || []).join("
+")}</textarea>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    function updateQTitle(idx, val) {
+      const qs = getQuestions();
+      qs[idx].title = val.trim();
+      saveQuestions(qs);
+      showToast("Savol yangilandi");
+    }
+    function updateQOpts(idx, val) {
+      const qs = getQuestions();
+      qs[idx].options = val.split("
+").map(s => s.trim()).filter(Boolean);
+      saveQuestions(qs);
+      showToast("Variantlar yangilandi");
+    }
+    function deleteQuestion(idx) {
+      if (!confirm("Bu savolni o‘chirishni xohlaysizmi?")) return;
+      const qs = getQuestions();
+      qs.splice(idx, 1);
+      saveQuestions(qs);
+      renderEditorQuestions();
+      showToast("Savol o‘chirildi");
+    }
+    function toggleNewQOpts() {
+      const t = document.getElementById("new-q-type").value;
+      document.getElementById("new-q-opts").classList.toggle("hidden", t !== "radio" && t !== "checkbox");
+    }
+    function addNewQuestion() {
+      const title = document.getElementById("new-q-title").value.trim();
+      const type = document.getElementById("new-q-type").value;
+      const optsRaw = document.getElementById("new-q-opts").value;
+      if (!title) { alert("Savol matnini kiriting!"); return; }
+      const qs = getQuestions();
+      const num = String(qs.length + 1);
+      const q = { id: "q_custom_" + Date.now(), num, title, type, required: true };
+      if (type === "radio" || type === "checkbox") {
+        q.options = optsRaw.split("
+").map(s => s.trim()).filter(Boolean);
+        if (q.options.length === 0) { alert("Kamida bitta variant kiriting!"); return; }
+      }
+      qs.push(q);
+      saveQuestions(qs);
+      document.getElementById("new-q-title").value = "";
+      document.getElementById("new-q-opts").value = "";
+      renderEditorQuestions();
+      showToast("Yangi savol qo‘shildi");
+    }
+
+    function exportCSV() {
+      const list = getResponses();
+      if (!list.length) { alert("Eksport qilish uchun natija yo‘q."); return; }
+      const qs = getQuestions();
+      const headers = ["Sana", ...qs.map(q => `${q.num}. ${q.title}`)];
+      const rows = list.map(r => [
+        r.date,
+        ...qs.map(q => {
+          const val = r.answers[q.id];
+          if (val && typeof val === "object") return Object.entries(val).map(([k, v]) => `${k}=${v}`).join(" | ");
+          return String(val ?? "");
+        })
+      ]);
+      const csv = [headers, ...rows].map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("
+");
+      const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sorovnoma_natijalari.csv";
+      a.click();
+    }
+
+    function copyLink() {
+      const url = window.location.href;
+      navigator.clipboard?.writeText(url).then(() => showToast("Havola nusxalandi!")).catch(() => prompt("Havolani nusxalang:", url));
+    }
+    function shareTelegram() {
+      const url = encodeURIComponent(window.location.href);
+      const text = encodeURIComponent("So‘rovnomada ishtirok eting:");
+      window.open(`https://t.me/share/url?url=${url}&text=${text}`, "_blank");
+    }
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+    }
+  </script>
+</body>
+</html>
