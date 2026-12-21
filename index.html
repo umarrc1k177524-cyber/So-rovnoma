@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>Moliyaviy savodxonlik va jamg‘arma bo‘yicha so‘rovnoma</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      line-height: 1.25;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+    }
+
+    p.lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .role-card {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .role-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .role-card strong { font-size: 1.1rem; color: var(--text); }
+    .role-card span { font-size: 0.9rem; color: var(--muted); }
+    .role-icon { font-size: 1.8rem; line-height: 1; }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    button, .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover, .btn:hover { background: #f8fafc; border-color: #94a3b8; }
+
+    button.primary, .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    button.primary:hover, .btn.primary:hover { background: var(--primary-hover); }
+
+    button.danger {
+      background: #fff;
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+    button.danger:hover { background: #fef2f2; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .question-box { margin-bottom: 20px; }
+    .options { display: grid; gap: 10px; margin-top: 12px; }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .option-item:has(input:checked) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    input[type="text"], input[type="password"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.92rem; }
+
+    .notice {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .notice.show { display: block; }
+    .notice.ok { background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
+    .notice.err { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tabs button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .q-list-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .stat-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+
+    .bar-row { margin-top: 8px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 3px; }
+    .bar-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+      <!-- BOSH EKRAN -->
+      <section id="view-home">
+        <h1>Moliyaviy savodxonlik va jamg‘arma bo‘yicha so‘rovnoma</h1>
+        <p class="lead">Iltimos, davom etish uchun bo‘limni tanlang. So‘rovnoma har bir ishtirokchidan bir marotaba olinadi.</p>
+
+        <div class="role-grid">
+          <button type="button" class="role-card" id="btn-participant">
+            <span class="role-icon" aria-hidden="true">📝</span>
+            <strong>Ishtirokchi</strong>
+            <span>So‘rovnomada qatnashish</span>
+          </button>
+
+          <button type="button" class="role-card" id="btn-editor">
+            <span class="role-icon" aria-hidden="true">🔐</span>
+            <strong>Editor</strong>
+            <span>Natijalarni ko‘rish va savollarni tahrirlash</span>
+          </button>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" id="btn-copy-link">🔗 Havolani nusxalash</button>
+          <a class="btn primary" id="btn-telegram" target="_blank" rel="noopener noreferrer">✈️ Telegramda ulashish</a>
+        </div>
+      </section>
+
+      <!-- ISHTIROKCHI EKRANI -->
+      <section id="view-survey" class="hidden">
+        <div class="topbar">
+          <button type="button" class="btn-home">← Bosh menyu</button>
+          <span id="survey-counter" style="color: var(--muted); font-weight: 600;"></span>
+        </div>
+
+        <div class="progress-wrap">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div id="question-container" class="question-box"></div>
+
+        <div class="topbar" style="border: 0; margin: 0; padding: 0;">
+          <button type="button" id="btn-prev">← Orqaga</button>
+          <button type="button" class="primary" id="btn-next">Keyingi →</button>
+        </div>
+      </section>
+
+      <!-- YAKUNLASH EKRANI -->
+      <section id="view-done" class="hidden" style="text-align: center;">
+        <div style="font-size: 2.4rem;">✅</div>
+        <h2>Rahmat! Javoblaringiz saqlandi</h2>
+        <p class="lead">So‘rovnoma muvaffaqiyatli yakunlandi.</p>
+        <div class="actions-row">
+          <button type="button" class="primary btn-home">Bosh menyuga qaytish</button>
+        </div>
+      </section>
+
+      <!-- EDITOR EKRANI -->
+      <section id="view-editor" class="hidden">
+        <div class="topbar">
+          <div>
+            <h2 style="margin: 0;">Editor paneli</h2>
+            <small id="response-count" style="color: var(--muted);"></small>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" id="btn-logout">Chiqish</button>
+            <button type="button" class="btn-home">Bosh menyu</button>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="active" data-tab="results">Natijalar</button>
+          <button type="button" data-tab="questions">Savollar</button>
+          <button type="button" data-tab="export">Eksport / Tozalash</button>
+        </div>
+
+        <div id="tab-results"></div>
+
+        <div id="tab-questions" class="hidden">
+          <div class="stat-card">
+            <h3 style="margin: 0 0 10px; font-size: 1rem;">Yangi savol qo‘shish</h3>
+            <div class="field">
+              <label for="new-q-text">Savol matni</label>
+              <input type="text" id="new-q-text" placeholder="Masalan: Oylik daromadingizning necha foizini jamg‘arasiz?" />
+            </div>
+            <div class="field">
+              <label for="new-q-type">Javob turi</label>
+              <select id="new-q-type">
+                <option value="single">Bir variantli tanlov</option>
+                <option value="text">Qisqa matn</option>
+              </select>
+            </div>
+            <div class="field" id="new-q-options-wrap">
+              <label for="new-q-options">Variantlar (vergul bilan ajrating)</label>
+              <input type="text" id="new-q-options" placeholder="0–10%, 10–20%, 20–30%, 30% dan ko‘p" />
+            </div>
+            <button type="button" class="primary" id="btn-add-question">+ Savol qo‘shish</button>
+          </div>
+          <div id="editor-questions-list"></div>
+        </div>
+
+        <div id="tab-export" class="hidden">
+          <div class="actions-row" style="justify-content: flex-start;">
+            <button type="button" class="primary" id="btn-export-json">JSON yuklab olish</button>
+            <button type="button" id="btn-export-csv">CSV yuklab olish</button>
+            <button type="button" class="danger" id="btn-clear-responses">Javoblarni tozalash</button>
+            <button type="button" class="danger" id="btn-reset-questions">Standart savollarga qaytish</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- PAROL MODALI -->
+  <div id="password-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h2 id="modal-title">Editor kirishi</h2>
+      <p style="color: var(--muted); margin: 0 0 12px;">Davom etish uchun parolni kiriting.</p>
+      <form id="password-form">
+        <div class="field">
+          <label for="editor-password">Parol</label>
+          <input type="password" id="editor-password" autocomplete="current-password" required />
+        </div>
+        <div class="actions-row" style="justify-content: flex-end;">
+          <button type="button" id="btn-cancel-modal">Bekor qilish</button>
+          <button type="submit" class="primary">Kirish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const EDITOR_PASS = "shakhrizoda";
+      const STORAGE_KEYS = {
+        questions: "sorovnoma_questions_v1",
+        responses: "sorovnoma_responses_v1",
+        submitted: "sorovnoma_submitted_v1"
+      };
+
+      const DEFAULT_QUESTIONS = [
+        {
+          id: "q1",
+          type: "single",
+          text: "Oylik daromadingizning qancha qismini muntazam jamg‘arasiz?",
+          options: ["Jamg‘armayman", "10% gacha", "10–25%", "25% dan ko‘p"]
+        },
+        {
+          id: "q2",
+          type: "single",
+          text: "Jamg‘arma saqlashda qaysi usulni afzal ko‘rasiz?",
+          options: ["Bank omonati", "Naqd pul", "Valyuta / oltin", "Investitsiya"]
+        },
+        {
+          id: "q3",
+          type: "single",
+          text: "Favqulodda holat (3–6 oylik xarajat) jamg‘armangiz bormi?",
+          options: ["Ha, to‘liq bor", "Qisman bor", "Yo‘q, endi boshlayman"]
+        },
+        {
+          id: "q4",
+          type: "text",
+          text: "Moliyaviy savodxonlikni oshirish uchun qanday mavzu sizga eng foydali?"
+        }
+      ];
+
+      // Xavfsiz xotira (Inkognito / cheklangan brauzerda xato bermaydi)
+      const memoryStorage = new Map();
+      function readStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (_) {
+          return memoryStorage.get(key) ?? null;
+        }
+      }
+      function writeStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (_) {
+          memoryStorage.set(key, value);
+        }
+      }
+
+      function loadQuestions() {
+        try {
+          const parsed = JSON.parse(readStorage(STORAGE_KEYS.questions) || "null");
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        } catch (_) {}
+        return DEFAULT_QUESTIONS.map(q => ({ ...q, options: q.options ? [...q.options] : undefined }));
+      }
+
+      function saveQuestions(qs) {
+        writeStorage(STORAGE_KEYS.questions, JSON.stringify(qs));
+      }
+
+      function loadResponses() {
+        try {
+          const parsed = JSON.parse(readStorage(STORAGE_KEYS.responses) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveResponses(res) {
+        writeStorage(STORAGE_KEYS.responses, JSON.stringify(res));
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      let questions = loadQuestions();
+      let responses = loadResponses();
+      let currentIndex = 0;
+      let answers = {};
+      let editorAuthenticated = false;
+
+      const views = {
+        home: document.getElementById("view-home"),
+        survey: document.getElementById("view-survey"),
+        done: document.getElementById("view-done"),
+        editor: document.getElementById("view-editor")
+      };
+
+      const noticeEl = document.getElementById("notice");
+      function showNotice(msg, type = "ok") {
+        noticeEl.textContent = msg;
+        noticeEl.className = `notice show ${type}`;
+        clearTimeout(showNotice._t);
+        showNotice._t = setTimeout(() => {
+          noticeEl.className = "notice";
+        }, 3500);
+      }
+
+      function showView(name) {
+        Object.values(views).forEach(el => el.classList.add("hidden"));
+        views[name].classList.remove("hidden");
+      }
+
+      // Ulashish havolalari
+      const shareUrl = window.location.href;
+      const tgLink = document.getElementById("btn-telegram");
+      tgLink.href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent("Moliyaviy savodxonlik bo‘yicha so‘rovnomada qatnashing:")}`;
+
+      document.getElementById("btn-copy-link").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          showNotice("Havola nusxalandi.", "ok");
+        } catch (_) {
+          showNotice(`Havola: ${shareUrl}`, "ok");
+        }
+      });
+
+      // Bosh menyuga qaytish
+      document.querySelectorAll(".btn-home").forEach(btn => {
+        btn.addEventListener("click", () => showView("home"));
+      });
+
+      // Ishtirokchi rejimi
+      document.getElementById("btn-participant").addEventListener("click", () => {
+        if (readStorage(STORAGE_KEYS.submitted) === "1") {
+          showNotice("Siz bu qurilmadan so‘rovnomani allaqachon topshirgansiz.", "err");
+        }
+        questions = loadQuestions();
+        currentIndex = 0;
+        answers = {};
+        showView("survey");
+        renderQuestion();
+      });
+
+      function renderQuestion() {
+        const q = questions[currentIndex];
+        if (!q) return;
+
+        document.getElementById("survey-counter").textContent =
+          `Savol ${currentIndex + 1} / ${questions.length}`;
+        document.getElementById("progress-bar").style.width =
+          `${((currentIndex + 1) / questions.length) * 100}%`;
+
+        const container = document.getElementById("question-container");
+        const val = answers[q.id] ?? "";
+
+        if (q.type === "text") {
+          container.innerHTML = `
+            <h2>${escapeHtml(q.text)}</h2>
+            <textarea id="answer-text" rows="4" placeholder="Javobingizni yozing...">${escapeHtml(val)}</textarea>
+          `;
+          document.getElementById("answer-text").addEventListener("input", e => {
+            answers[q.id] = e.target.value;
+          });
+        } else {
+          const opts = (q.options || []).map((opt, idx) => {
+            const checked = val === opt ? "checked" : "";
+            return `
+              <label class="option-item">
+                <input type="radio" name="opt_${q.id}" value="${escapeHtml(opt)}" ${checked} data-idx="${idx}" />
+                <span>${escapeHtml(opt)}</span>
+              </label>
+            `;
+          }).join("");
+
+          container.innerHTML = `<h2>${escapeHtml(q.text)}</h2><div class="options">${opts}</div>`;
+          container.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener("change", e => {
+              answers[q.id] = e.target.value;
+            });
+          });
+        }
+
+        document.getElementById("btn-prev").disabled = currentIndex === 0;
+        document.getElementById("btn-next").textContent =
+          currentIndex === questions.length - 1 ? "Yakunlash ✓" : "Keyingi →";
+      }
+
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex -= 1;
+          renderQuestion();
+        }
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => {
+        const q = questions[currentIndex];
+        const currentAnswer = (answers[q.id] ?? "").toString().trim();
+        if (!currentAnswer) {
+          showNotice("Iltimos, davom etishdan oldin javob bering.", "err");
+          return;
+        }
+
+        if (currentIndex < questions.length - 1) {
+          currentIndex += 1;
+          renderQuestion();
+        } else {
+          responses = loadResponses();
+          responses.push({
+            submittedAt: new Date().toISOString(),
+            answers: { ...answers }
+          });
+          saveResponses(responses);
+          writeStorage(STORAGE_KEYS.submitted, "1");
+          showView("done");
+        }
+      });
+
+      // Editor parol modali
+      const modal = document.getElementById("password-modal");
+      const passInput = document.getElementById("editor-password");
+
+      document.getElementById("btn-editor").addEventListener("click", () => {
+        if (editorAuthenticated) {
+          openEditor();
+          return;
+        }
+        passInput.value = "";
+        modal.classList.add("open");
+        passInput.foc
